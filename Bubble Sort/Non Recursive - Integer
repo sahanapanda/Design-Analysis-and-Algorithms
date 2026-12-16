@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void Bubble_Sort(int a[], int n)
+{
+    int i, j, temp;
+
+    for(i = 0; i < n-1; i++)
+    {
+        for(j = 0; j < n-i-1; j++)
+        {
+            if(a[j] > a[j+1])
+            {
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+            }
+        }
+
+        printf("Pass %d: ", i+1);
+        for(j = 0; j < n; j++)
+            printf("%d ", a[j]);
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int *a, n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    a = (int *)malloc(n * sizeof(int));
+
+    if(a == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter elements: ");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    Bubble_Sort(a, n);
+
+    printf("Sorted array: ");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    free(a);
+    return 0;
+}
